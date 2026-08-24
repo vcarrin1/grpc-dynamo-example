@@ -1,0 +1,5 @@
+"""
+Root SDL file.
+Per-item schema files live under: customer/, order/, payment/, product/, inventory/.
+"""
+scalar UUID

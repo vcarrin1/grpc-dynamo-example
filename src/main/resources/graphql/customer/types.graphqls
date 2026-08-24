@@ -1,0 +1,31 @@
+type CustomerItem {
+  pKey: String
+  sKey: String
+  entityType: String
+  customerId: UUID
+  name: String
+  email: String
+  address: String
+  createdAt: String
+  orders: [OrderItem!]
+  payments: [PaymentItem!]
+  products: [ProductItem!]
+}
+
+type CustomerPage {
+  items: [CustomerItem!]!
+  nextToken: String
+}
+
+input CustomerItemInput {
+  customerId: UUID
+  name: String!
+  email: String!
+  address: String
+}
+
+input CustomerFilterInput {
+  customerId: UUID
+  createdAt: String
+  name: String
+}

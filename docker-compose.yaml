@@ -1,0 +1,102 @@
+
+services:
+  dynamodb-local:
+    image: "amazon/dynamodb-local:latest"
+    container_name: grpc-dynamo-example-dynamodb-local
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath /home/dynamodblocal/data"
+    working_dir: /home/dynamodblocal
+    ports:
+      - "8000:8000"
+    volumes:
+      - "./docker/dynamodb:/home/dynamodblocal/data"
+
+  customer-grpc-service:
+    image: dynamo/customer-grpc-service:latest
+    restart: unless-stopped
+    build:
+      context: ..
+      dockerfile: customer-grpc-service/Dockerfile
+    environment:
+      DYNAMODB_ENDPOINT: http://dynamodb-local:8000
+    ports:
+      - "50051:50051"
+    depends_on:
+      - dynamodb-local
+
+  order-grpc-service:
+    image: dynamo/order-grpc-service:latest
+    restart: unless-stopped
+    build:
+      context: ..
+      dockerfile: order-grpc-service/Dockerfile
+    environment:
+      DYNAMODB_ENDPOINT: http://dynamodb-local:8000
+    ports:
+      - "50052:50052"
+    depends_on:
+      - dynamodb-local
+
+  product-grpc-service:
+    image: dynamo/product-grpc-service:latest
+    restart: unless-stopped
+    build:
+      context: ..
+      dockerfile: product-grpc-service/Dockerfile
+    environment:
+      DYNAMODB_ENDPOINT: http://dynamodb-local:8000
+    ports:
+      - "50053:50053"
+    depends_on:
+      - dynamodb-local
+
+  payment-grpc-service:
+    image: dynamo/payment-grpc-service:latest
+    restart: unless-stopped
+    build:
+      context: ..
+      dockerfile: payment-grpc-service/Dockerfile
+    environment:
+      DYNAMODB_ENDPOINT: http://dynamodb-local:8000
+    ports:
+      - "50054:50054"
+    depends_on:
+      - dynamodb-local
+
+  inventory-grpc-service:
+    image: dynamo/inventory-grpc-service:latest
+    restart: unless-stopped
+    build:
+      context: ..
+      dockerfile: inventory-grpc-service/Dockerfile
+    environment:
+      DYNAMODB_ENDPOINT: http://dynamodb-local:8000
+    ports:
+      - "50055:50055"
+    depends_on:
+      - dynamodb-local
+
+  graphql-gateway:
+    image: dynamo/grpc-dynamo-example:latest
+    restart: unless-stopped
+    build:
+      context: ..
+      dockerfile: grpc-dynamo-example/docker/Dockerfile
+    environment:
+      GRPC_CLIENTS_CUSTOMER_HOST: customer-grpc-service
+      GRPC_CLIENTS_CUSTOMER_PORT: 50051
+      GRPC_CLIENTS_ORDER_HOST: order-grpc-service
+      GRPC_CLIENTS_ORDER_PORT: 50052
+      GRPC_CLIENTS_PRODUCT_HOST: product-grpc-service
+      GRPC_CLIENTS_PRODUCT_PORT: 50053
+      GRPC_CLIENTS_PAYMENT_HOST: payment-grpc-service
+      GRPC_CLIENTS_PAYMENT_PORT: 50054
+      GRPC_CLIENTS_INVENTORY_HOST: inventory-grpc-service
+      GRPC_CLIENTS_INVENTORY_PORT: 50055
+    ports:
+      - "3000:3000"
+    depends_on:
+      - customer-grpc-service
+      - order-grpc-service
+      - product-grpc-service
+      - payment-grpc-service
+      - inventory-grpc-service

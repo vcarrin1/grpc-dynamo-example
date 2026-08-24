@@ -1,0 +1,4 @@
+type Mutation {
+  customerUpsert(customer: CustomerItemInput!): CustomerItem
+  deleteCustomer(customerId: UUID!): String
+}
