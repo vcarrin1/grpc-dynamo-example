@@ -7,13 +7,13 @@ Instead of reading and writing all domain data directly, the gateway calls gRPC 
 ## Architecture
 
 - GraphQL gateway: this module, grpc-dynamo-example
-- Shared contracts: sibling module grpc-contracts
+- Shared contracts: sibling module [grpc-contracts](https://github.com/vcarrin1/grpc-contracts)
 - gRPC domain services:
-  - customer-grpc-service (package root com.vcarrin87.customer)
-  - order-grpc-service (package root com.vcarrin87.order)
-  - product-grpc-service (package root com.vcarrin87.product)
-  - payment-grpc-service (package root com.vcarrin87.payment)
-  - inventory-grpc-service (package root com.vcarrin87.inventory)
+  - [customer-grpc-service](https://github.com/vcarrin1/customer-grpc-service)
+  - [order-grpc-service](https://github.com/vcarrin1/order-grpc-service)
+  - [product-grpc-service](https://github.com/vcarrin1/product-grpc-service)
+  - [payment-grpc-service](https://github.com/vcarrin1/payment-grpc-service)
+  - [inventory-grpc-service](https://github.com/vcarrin1/inventory-grpc-service)
 - Data store: one shared DynamoDB Local instance
 
 Request flow:
